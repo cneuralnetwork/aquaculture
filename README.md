@@ -1,14 +1,14 @@
 # Remote Sensing and Machine Learning for Aquaculture Suitability Evaluation
 
-## 📌 Executive Summary
+## Executive Summary
 
-This project presents an automated, data-driven framework for identifying optimal aquaculture zones using satellite remote sensing and machine learning. By leveraging **Sentinel-2** imagery and **Google Earth Engine (GEE)**, the system extracts critical water quality parameters (spectral indices) to classify water bodies as "Suitable" or "Not Suitable" for aquaculture.
+This project presents an automated, data-driven framework for identifying optimal aquaculture zones using satellite remote sensing and machine learning. By leveraging Sentinel-2 imagery and Google Earth Engine (GEE), the system extracts critical water quality parameters (spectral indices) to classify water bodies as "Suitable" or "Not Suitable" for aquaculture.
 
-The solution integrates a scalable pipeline for data acquisition, feature engineering, predictive modeling (**Random Forest** & **XGBoost**), and interactive visualization via a **Streamlit** dashboard.
+The solution integrates a scalable pipeline for data acquisition, feature engineering, predictive modeling (Random Forest and XGBoost), and interactive visualization via a web-based dashboard.
 
 ---
 
-## 📂 Project Architecture
+## Project Architecture
 
 The repository is organized into modular components for scalability and maintainability:
 
@@ -19,14 +19,14 @@ The repository is organized into modular components for scalability and maintain
 │   └── processed/           # Extracted tabular datasets (CSV)
 ├── models/                  # Serialized ML models (.pkl)
 ├── results/
-│   ├── maps/                # Generated suitability maps (GeoTIFF) & visual plots
+│   ├── maps/                # Generated suitability maps (GeoTIFF) and visual plots
 │   ├── plots/               # Statistical analysis charts (ROC, Correlation, etc.)
 │   └── interactive_maps/    # Folium HTML interactive maps
 ├── src/
 │   ├── data_acquisition.py  # GEE interface for automated image retrieval
-│   ├── feature_extraction.py# Spectral index calculation & dataset generation
+│   ├── feature_extraction.py# Spectral index calculation and dataset generation
 │   ├── model_training.py    # ML training, evaluation, and serialization
-│   ├── visualization.py     # Static map generation & overlay visualization
+│   ├── visualization.py     # Static map generation and overlay visualization
 │   ├── analysis_plots.py    # Comprehensive statistical plotting script
 │   └── interactive_maps.py  # Generation of interactive HTML maps
 ├── app.py                   # Interactive Streamlit Web Dashboard
@@ -37,12 +37,12 @@ The repository is organized into modular components for scalability and maintain
 
 ---
 
-## ⚙️ Prerequisites & Installation
+## Prerequisites and Installation
 
 ### System Requirements
 - **Python**: Version 3.10 or higher.
 - **Google Earth Engine Account**: Access enabled for the associated Google Cloud Project.
-- **Storage**: Sufficient disk space for satellite imagery (~50-100MB per region).
+- **Storage**: Sufficient disk space for satellite imagery (approximately 50-100MB per region).
 
 ### Setup Instructions
 
@@ -72,18 +72,18 @@ The repository is organized into modular components for scalability and maintain
 
 ---
 
-## 🚀 Usage Pipeline
+## Usage Pipeline
 
 The project follows a linear execution workflow. Run the following scripts in order:
 
 ### 1. Data Acquisition
-Fetches multi-spectral Sentinel-2 imagery for 20+ defined Regions of Interest (ROIs).
+Fetches multi-spectral Sentinel-2 imagery for over 20 defined Regions of Interest (ROIs).
 ```bash
 python src/data_acquisition.py
 ```
 
 ### 2. Feature Engineering
-Calculates spectral indices (**NDWI**, **MNDWI**, **NDVI**, **NDTI**) and constructs the labeled dataset.
+Calculates spectral indices (NDWI, MNDWI, NDVI, NDTI) and constructs the labeled dataset.
 ```bash
 python src/feature_extraction.py
 ```
@@ -95,7 +95,7 @@ python src/model_training.py
 ```
 *Key Metric: Random Forest F1-Score > 0.99*
 
-### 4. Visualization & Analysis
+### 4. Visualization and Analysis
 Generates suitability maps (GeoTIFF) and comprehensive statistical plots.
 ```bash
 python src/visualization.py
@@ -110,7 +110,7 @@ streamlit run app.py
 
 ---
 
-## 🔬 Methodology
+## Methodology
 
 ### Data Sources
 - **Sentinel-2 MSI**: Level-2A Bottom-of-Atmosphere reflectance.
@@ -129,9 +129,9 @@ The model relies on physically meaningful indices derived from spectral bands:
 
 ---
 
-## 📊 Results Summary
+## Results Summary
 
-For a detailed breakdown of metrics, confusion matrices, and feature importance, please refer to **[RESULTS.md](RESULTS.md)**.
+For a detailed breakdown of metrics, confusion matrices, and feature importance, please refer to `RESULTS.md`.
 
 - **Best Model**: Random Forest
 - **Accuracy**: 99.99% (Test Set)
@@ -139,7 +139,7 @@ For a detailed breakdown of metrics, confusion matrices, and feature importance,
 
 ---
 
-## 📜 License
+## License
 
 This project is licensed under the MIT License - see the LICENSE file for details.
 
